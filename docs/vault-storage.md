@@ -2,7 +2,7 @@
 
 A vault is one encrypted file. Where it lives decides how you reach it from other devices. Whatever you choose, the storage provider only ever sees the encrypted file: your entries, and your master password, never leave your computer unencrypted.
 
-Add a vault with **Buttercup → Vaults → Add New** and pick a type.
+Add a vault with **Vaults → Add Vault…** and pick a type.
 
 ## File
 

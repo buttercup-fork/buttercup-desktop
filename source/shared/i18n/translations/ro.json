@@ -55,16 +55,12 @@
         "title": "Un Nou Început"
     },
     "app-menu": {
-        "about": "Despre",
         "add-new-vault": "Adaugă Seif Nou",
         "biometrics": "Folosește deblocarea biometrică",
         "close-window": "Închide Fereastra",
-        "connection": "Conexiune",
-        "current": "Seif-ul Curent",
         "debug": "Debug",
         "devtool": "Devtool",
         "edit": "Editează",
-        "enable-browser-access": "Permite accesul browser-ului",
         "export": "Exportă",
         "import": "Importă",
         "lock-all": "Blochează-le pe Toate",

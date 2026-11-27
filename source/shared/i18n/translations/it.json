@@ -60,16 +60,12 @@
         "title": "Un nuovo inizio"
     },
     "app-menu": {
-        "about": "Info su Buttercup",
         "add-new-vault": "Nuovo archivio",
         "biometrics": "Usa sblocco biometrico",
         "close-window": "Chiudi finestra",
-        "connection": "Connessione",
-        "current": "Archivio attuale",
         "debug": "Debug",
         "devtool": "Strumenti sviluppatore",
         "edit": "Modifica",
-        "enable-browser-access": "Abilita accesso con il browser",
         "export": "Esporta",
         "import": "Importa",
         "lock-all": "Blocca tutti",

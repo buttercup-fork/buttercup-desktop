@@ -6,7 +6,7 @@ The extension keeps no copy of your vaults. It asks the desktop app for what it 
 
 ## Connect (pair) the extension
 
-1. In Buttercup, turn on **Connection → Enable browser access** (or **Preferences → Connectivity → Enable browser access**).
+1. In Buttercup, open **Buttercup → Preferences… → Connectivity** and tick **Enable browser access**.
 2. In the browser, open the extension's popup and click **Connect**.
 3. Buttercup shows **Browser Access Request** with a code. Type that code into the extension.
 
@@ -20,7 +20,7 @@ Browser access listens only on this computer (port 12822). Other computers on yo
 
 ## Turn it off
 
-Untick **Connection → Enable browser access**. The extension then can't reach Buttercup until you turn it on again.
+Untick **Enable browser access** in **Buttercup → Preferences… → Connectivity**. The extension then can't reach Buttercup until you turn it on again.
 
 ## If it doesn't connect
 

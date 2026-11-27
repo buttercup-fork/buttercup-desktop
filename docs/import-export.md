@@ -1,6 +1,6 @@
 # Import and export
 
-Both work on the current vault, which must be unlocked: **Buttercup → Current Vault → Import** or **Export**.
+Both work on the current vault, which must be unlocked: **Vaults → Import** or **Vaults → Export…**.
 
 ## Import
 

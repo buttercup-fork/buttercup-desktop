@@ -55,16 +55,12 @@
         "title": "Premier démarrage"
     },
     "app-menu": {
-        "about": "À propos",
         "add-new-vault": "Ajouter un nouveau",
         "biometrics": "Utiliser le déverrouillage biométrique",
         "close-window": "Fermer la fenêtre",
-        "connection": "Connexion",
-        "current": "Coffre-fort actuel",
         "debug": "Debug",
         "devtool": "Devtool",
         "edit": "Modifier",
-        "enable-browser-access": "Activer l’accès par navigateur",
         "export": "Exporter",
         "import": "Importer",
         "lock-all": "Tout verrouiller",

@@ -70,18 +70,20 @@ test.describe("CSV export", () => {
         await passwordPrompt.press("Enter");
         await expect(passwordPrompt).toBeHidden();
         await expect(window.getByRole("button", { name: "New Entry" })).toBeVisible();
-        // The "Current Vault" menu is rebuilt in the background after a vault
-        // change: wait until it shows the new vault
+        // The "Vaults" menu is rebuilt in the background after a vault change:
+        // wait until its current-vault header (a disabled item) shows the new vault
         await expect
             .poll(() =>
                 launched.app.evaluate(
-                    ({ Menu }) =>
-                        Menu.getApplicationMenu().items.find(
-                            (item) => item.label === "Current Vault"
-                        )?.submenu?.items[0]?.label
+                    ({ Menu }, name) =>
+                        Menu.getApplicationMenu()
+                            .items.find((item) => item.label === "Vaults")
+                            ?.submenu?.items.some((item) => item.label === name && !item.enabled) ??
+                        false,
+                    name
                 )
             )
-            .toBe(name);
+            .toBe(true);
     };
 
     test("starts with a UTF-8 BOM and imports again", async () => {
@@ -97,7 +99,7 @@ test.describe("CSV export", () => {
 
         const exported = join(dir, "export.csv");
         await setPaths({ save: exported });
-        await clickMenu(["Current Vault", "Export"]);
+        await clickMenu(["Vaults", "Export…"]);
         await expect(window.getByText("Successfully exported vault: accents")).toBeVisible();
         await expect.poll(() => existsSync(exported)).toBe(true);
         const warnings: Array<string> = await launched.app.evaluate(
@@ -112,7 +114,7 @@ test.describe("CSV export", () => {
 
         await createVault("imported");
         await setPaths({ open: exported });
-        await clickMenu(["Current Vault", "Import", "Buttercup (CSV)"]);
+        await clickMenu(["Vaults", "Import", "Buttercup (CSV)"]);
         await expect(window.getByText("Successfully imported vault: export.csv")).toBeVisible();
         // The imported group sits next to the new vault's own "General"
         const groups = window.getByText("General", { exact: true });
@@ -146,7 +148,7 @@ test.describe("CSV export", () => {
 
         const exported = join(dir, "fields.csv");
         await setPaths({ save: exported });
-        await clickMenu(["Current Vault", "Export"]);
+        await clickMenu(["Vaults", "Export…"]);
         await expect(window.getByText("Successfully exported vault: fields")).toBeVisible();
         await expect.poll(() => existsSync(exported)).toBe(true);
         const rows: Array<Record<string, string>> = parse(readFileSync(exported, "utf8"), {
@@ -169,7 +171,7 @@ test.describe("CSV export", () => {
             g.__e2eWarningAnswer = 1;
         });
         try {
-            await clickMenu(["Current Vault", "Export"]);
+            await clickMenu(["Vaults", "Export…"]);
             await expect
                 .poll(() => app.evaluate(() => (globalThis as any).__e2eWarnings.length))
                 .toBe(1);
@@ -195,11 +197,9 @@ test.describe("CSV export", () => {
         // Keep the Export item of the menu built for "older": right after a
         // vault switch, that is the menu a quick click still lands on
         await app.evaluate(({ Menu }) => {
-            const current = Menu.getApplicationMenu().items.find(
-                (item) => item.label === "Current Vault"
-            );
+            const current = Menu.getApplicationMenu().items.find((item) => item.label === "Vaults");
             (globalThis as any).__staleExport = current.submenu.items.find(
-                (item) => item.label === "Export"
+                (item) => item.label === "Export…"
             );
         });
         await createVault("newer");

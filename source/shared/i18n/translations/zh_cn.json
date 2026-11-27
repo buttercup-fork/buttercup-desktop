@@ -55,16 +55,12 @@
         "title": "一个新的开始"
     },
     "app-menu": {
-        "about": "关于",
         "add-new-vault": "添加新的",
         "biometrics": "使用生物识别解锁",
         "close-window": "关闭窗口",
-        "connection": "连接",
-        "current": "当前保险柜",
         "debug": "调试",
         "devtool": "开发工具",
         "edit": "编辑",
-        "enable-browser-access": "启用浏览器访问",
         "export": "导出",
         "import": "导入",
         "lock-all": "锁定全部",

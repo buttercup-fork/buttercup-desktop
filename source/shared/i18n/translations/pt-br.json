@@ -55,16 +55,12 @@
         "title": "Um novo começo"
     },
     "app-menu": {
-        "about": "Sobre",
         "add-new-vault": "Adicionar novo",
         "biometrics": "Usar desbloqueio biométrico",
         "close-window": "Fechar janela",
-        "connection": "Conexão",
-        "current": "Cofre atual",
         "debug": "Depuração",
         "devtool": "Ferramenta de desenvolvimento",
         "edit": "Editar",
-        "enable-browser-access": "Permitir acesso ao navegador",
         "export": "Exportar",
         "import": "Importar",
         "lock-all": "Bloquear todos",

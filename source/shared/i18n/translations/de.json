@@ -55,16 +55,12 @@
         "title": "Ein neuer Start"
     },
     "app-menu": {
-        "about": "Über",
         "add-new-vault": "Füge neuen Tresor hinzu",
         "biometrics": "Nutze biometrisches Entsperren",
         "close-window": "Schließe Fenster",
-        "connection": "Verbindung",
-        "current": "Aktueller Tresor",
         "debug": "Debug",
         "devtool": "Devtool",
         "edit": "Bearbeiten",
-        "enable-browser-access": "Erlaube Browser Zugriff",
         "export": "Exportieren",
         "import": "Importieren",
         "lock-all": "Sperre Alles",

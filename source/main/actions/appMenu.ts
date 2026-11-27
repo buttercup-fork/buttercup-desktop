@@ -1,10 +1,10 @@
-import { app, Menu } from "electron";
+import { app, Menu, MenuItemConstructorOptions } from "electron";
 import { VaultSourceID, VaultSourceStatus } from "buttercup";
 import { getSourceDescriptions } from "../services/buttercup";
 import { lockAllSourcesAfterConfirming, lockSourceAfterConfirming } from "./unsaved";
 import { closeWindows, getMainWindow, openMainWindow } from "../services/windows";
-import { getConfigValue, setConfigValue } from "../services/config";
 import { getLastSourceID } from "../services/lastVault";
+import { openAboutLink } from "../services/about";
 import {
     disableSourceBiometricUnlock,
     sourceEnabledForBiometricUnlock,
@@ -12,7 +12,6 @@ import {
 } from "../services/biometrics";
 import { IMPORTERS, startImport } from "../services/import";
 import { exportVaultSource } from "../services/export";
-import { handleConfigUpdate } from "./config";
 import { t } from "../../shared/i18n/trans";
 import { isOSX } from "../../shared/library/platform";
 import { getIconForProvider, getNativeImageMenuIcon } from "../library/icons";
@@ -34,25 +33,54 @@ function getCurrentUnlockedSourceID(): VaultSourceID | null {
     return source && source.state === VaultSourceStatus.Unlocked ? source.id : null;
 }
 
+// Electron's own Edit menu items (its "editMenu" role), plus Find: the same
+// roles as before, so Ctrl+C and the other editing keys behave as they did
+function editMenuItems(hasVault: boolean): Array<MenuItemConstructorOptions> {
+    return [
+        { role: "undo" },
+        { role: "redo" },
+        { type: "separator" },
+        { role: "cut" },
+        { role: "copy" },
+        { role: "paste" },
+        ...(isOSX() ? [{ role: "pasteAndMatchStyle" as const }] : []),
+        { role: "delete" },
+        { type: "separator" },
+        { role: "selectAll" },
+        { type: "separator" },
+        {
+            label: t("app-menu.search"),
+            enabled: hasVault,
+            accelerator: isOSX() ? "Cmd+F" : "Ctrl+F",
+            click: async () => {
+                const window = await openMainWindow();
+                window.webContents.send("open-search");
+            }
+        }
+    ];
+}
+
+// Help: the About dialog's links, opened by name through its fixed list
+function helpLink(label: string, id: string): MenuItemConstructorOptions {
+    return { label, click: () => openAboutLink(id) };
+}
+
 async function getContextMenu(): Promise<Menu> {
     const sources = getSourceDescriptions();
     const lastSourceID = getLastSourceID();
     const lastSource = sources.find((source) => source.id === lastSourceID) || null;
-    const preferences = await getConfigValue("preferences");
-    const currentVaultPrefix = [];
+    // The current vault's name, as a header over the items that act on it
+    const currentVaultHeader: Array<MenuItemConstructorOptions> = [];
     const biometricsSupported = await supportsBiometricUnlock();
     let biometricsEnabled = false,
         lastSourceUnlocked = false;
     if (lastSource) {
         lastSourceUnlocked = lastSource.state === VaultSourceStatus.Unlocked;
-        currentVaultPrefix.push(
-            {
-                label: lastSource.name,
-                enabled: false,
-                icon: await getNativeImageMenuIcon(getIconForProvider(lastSource.type))
-            },
-            { type: "separator" }
-        );
+        currentVaultHeader.push({
+            label: lastSource.name,
+            enabled: false,
+            icon: await getNativeImageMenuIcon(getIconForProvider(lastSource.type))
+        });
         biometricsEnabled = await sourceEnabledForBiometricUnlock(lastSource.id);
     }
     return Menu.buildFromTemplate([
@@ -60,14 +88,8 @@ async function getContextMenu(): Promise<Menu> {
             label: "Buttercup",
             submenu: [
                 {
-                    label: t("app-menu.about"),
-                    click: async () => {
-                        const window = await openMainWindow();
-                        window.webContents.send("open-about");
-                    }
-                },
-                {
                     label: t("app-menu.preferences"),
+                    accelerator: isOSX() ? "Cmd+," : "Ctrl+,",
                     click: async () => {
                         const window = await openMainWindow();
                         window.webContents.send("open-preferences");
@@ -82,6 +104,10 @@ async function getContextMenu(): Promise<Menu> {
             ]
         },
         {
+            label: t("app-menu.edit"),
+            submenu: editMenuItems(!!lastSource)
+        },
+        {
             label: t("app-menu.vaults"),
             submenu: [
                 {
@@ -91,7 +117,6 @@ async function getContextMenu(): Promise<Menu> {
                         window.webContents.send("add-vault");
                     }
                 },
-                { type: "separator" },
                 {
                     label: t("app-menu.unlock-vault"),
                     submenu: sources.map((source) => ({
@@ -103,27 +128,18 @@ async function getContextMenu(): Promise<Menu> {
                         }
                     }))
                 },
+                { type: "separator" },
+                ...currentVaultHeader,
                 {
-                    label: t("app-menu.lock-all"),
-                    accelerator: isOSX() ? "Cmd+Alt+L" : "Ctrl+Alt+L",
-                    click: () => lockAllSourcesAfterConfirming()
-                }
-            ]
-        },
-        {
-            label: t("app-menu.current"),
-            submenu: [
-                ...currentVaultPrefix,
-                {
-                    label: t("app-menu.search"),
-                    enabled: !!lastSource,
-                    accelerator: isOSX() ? "Cmd+F" : "Ctrl+F",
+                    label: t("app-menu.lock-current-vault"),
+                    enabled: !!lastSource && lastSourceUnlocked,
+                    accelerator: isOSX() ? "Cmd+L" : "Ctrl+L",
                     click: async () => {
-                        const window = await openMainWindow();
-                        window.webContents.send("open-search");
+                        const sourceID = getCurrentUnlockedSourceID();
+                        if (!sourceID) return;
+                        return lockSourceAfterConfirming(sourceID);
                     }
                 },
-                { type: "separator" },
                 {
                     label: t("app-menu.biometrics"),
                     enabled: !!lastSource && biometricsSupported,
@@ -159,18 +175,6 @@ async function getContextMenu(): Promise<Menu> {
                         }
                     }
                 },
-                { type: "separator" },
-                {
-                    label: t("app-menu.lock-current-vault"),
-                    enabled: !!lastSource && lastSourceUnlocked,
-                    accelerator: isOSX() ? "Cmd+L" : "Ctrl+L",
-                    click: async () => {
-                        const sourceID = getCurrentUnlockedSourceID();
-                        if (!sourceID) return;
-                        return lockSourceAfterConfirming(sourceID);
-                    }
-                },
-                { type: "separator" },
                 {
                     label: t("app-menu.import"),
                     enabled: !!lastSource && lastSourceUnlocked,
@@ -198,29 +202,14 @@ async function getContextMenu(): Promise<Menu> {
                         if (!sourceID) return;
                         await exportVaultSource(sourceID);
                     }
-                }
-            ]
-        },
-        {
-            label: t("app-menu.connection"),
-            submenu: [
+                },
+                { type: "separator" },
                 {
-                    label: t("app-menu.enable-browser-access"),
-                    type: "checkbox",
-                    checked: preferences.fileHostEnabled,
-                    click: async () => {
-                        const prefs = await getConfigValue("preferences");
-                        prefs.fileHostEnabled = !prefs.fileHostEnabled;
-                        await setConfigValue("preferences", prefs);
-                        await updateAppMenu();
-                        await handleConfigUpdate(prefs);
-                    }
+                    label: t("app-menu.lock-all"),
+                    accelerator: isOSX() ? "Cmd+Alt+L" : "Ctrl+Alt+L",
+                    click: () => lockAllSourcesAfterConfirming()
                 }
             ]
-        },
-        {
-            label: t("app-menu.edit"),
-            role: "editMenu"
         },
         // Release builds get no developer tools (#712): Electron's stock View
         // menu brings Reload and Toggle Developer Tools (Ctrl+Shift+I) with it,
@@ -247,7 +236,24 @@ async function getContextMenu(): Promise<Menu> {
                       label: t("app-menu.debug"),
                       submenu: [{ label: t("app-menu.devtool"), role: "toggleDevTools" as const }]
                   }
-              ])
+              ]),
+        {
+            label: t("app-menu.help"),
+            submenu: [
+                helpLink(t("about.links.website"), "website"),
+                helpLink(t("about.links.releases"), "releases"),
+                helpLink(t("about.links.issues"), "issues"),
+                helpLink(t("about.links.security"), "security"),
+                { type: "separator" },
+                {
+                    label: t("about.label"),
+                    click: async () => {
+                        const window = await openMainWindow();
+                        window.webContents.send("open-about");
+                    }
+                }
+            ]
+        }
     ]);
 }
 
