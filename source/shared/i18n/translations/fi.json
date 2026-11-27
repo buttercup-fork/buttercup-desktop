@@ -55,16 +55,12 @@
         "title": "Uusi aloitus"
     },
     "app-menu": {
-        "about": "Noin",
         "add-new-vault": "Lisää uusi",
         "biometrics": "Käytä biometristä lukituksen avaamista",
         "close-window": "Sulje ikkuna",
-        "connection": "Yhteys",
-        "current": "Nykyinen holvi",
         "debug": "Vianmääritys",
         "devtool": "Kehitystyökalu",
         "edit": "Muokkaa",
-        "enable-browser-access": "Ota selainkäyttöoikeus käyttöön",
         "export": "Vie",
         "import": "Tuo",
         "lock-all": "Lukitse kaikki",

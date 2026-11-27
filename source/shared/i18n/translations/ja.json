@@ -55,16 +55,12 @@
         "title": "新しいスタート"
     },
     "app-menu": {
-        "about": "このアプリについて",
         "add-new-vault": "新しく追加",
         "biometrics": "生体認証によるアンロック",
         "close-window": "ウィンドウを閉じる",
-        "connection": "接続",
-        "current": "現在の保管庫",
         "debug": "デバッグ",
         "devtool": "開発者ツール",
         "edit": "編集",
-        "enable-browser-access": "ブラウザアクセスを有効化",
         "export": "エクスポート",
         "import": "インポート",
         "lock-all": "すべてロック",

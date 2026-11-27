@@ -2,7 +2,7 @@
 
 ## Add or create a vault
 
-On first start Buttercup shows **A Fresh Start** with an **Add Vault** button (later: **Buttercup → Vaults → Add New**, or the **+** next to the vault tabs).
+On first start Buttercup shows **A Fresh Start** with an **Add Vault** button (later: **Vaults → Add Vault…**, or the **+** next to the vault tabs).
 
 1. Choose where the vault lives: **File**, **Dropbox**, **Google Drive** or **WebDAV**. See [Storing a vault](vault-storage.md) for each.
 2. Pick an existing vault file, or create a new one (for a local file: **Create New**, then choose a folder and file name).
@@ -27,7 +27,7 @@ Vaults you already have keep their password and open as before.
 
 ## Groups and entries
 
-The left column holds **Groups**. Right-click a group to add a group inside it (**Add New Group**), rename it, move it, or move it to the Trash. The middle column lists the entries of the selected group, with a **Filter...** box. **New Entry** adds one, and you pick its type: **Login**, **Website**, **Credit/Bank Card**, **Note** or **SSH Key**.
+The left column holds **Groups**. Right-click a group to add a group inside it (**Add New Group**), rename it, move it, or move it to the Trash. The middle column lists the entries of the selected group, with a **Filter...** box. **New Entry** adds one, and you pick its type: **Login**, **Credit/Bank Card**, **Note** or **SSH Key**. A Login's optional **URL** field holds the site's address; with it, the browser extension offers the login on that site.
 
 - **Edit** an entry, change fields, **Save**. **Add Custom Field** adds your own fields; a field's type can be **Text**, **Note**, **Password** or **OTP**.
 - **OTP** fields show the current one-time code. Next to an OTP field, the scan button reads a QR code from an image on the clipboard (take a screenshot of the QR code first) or from a file.
@@ -39,7 +39,7 @@ The left column holds **Groups**. Right-click a group to add a group inside it (
 ## Copy and search
 
 - Click the copy button next to a field, or right-click the field. With an entry selected in the list, **Ctrl+B** copies the username and **Ctrl+C** the password.
-- **Ctrl+F** searches the current vault.
+- **Ctrl+F** (**Edit → Find…**) searches the current vault.
 - Ctrl+click a URL to open it in your browser.
 
 Copied values are cleared from the clipboard after 30 seconds on new installs. On Windows, copies are kept out of clipboard history (Win+V) and cloud clipboard. See [Security settings](security-settings.md#clipboard).
@@ -50,4 +50,4 @@ When editing a password field, the generator button makes a new one: choose **Ch
 
 ## Lock
 
-**Ctrl+L** locks the current vault, **Ctrl+Alt+L** locks all of them. If changes couldn't be saved yet, Buttercup asks first: **Save and Lock** tries again, **Lock Anyway** discards them, **Cancel** keeps the vault open.
+**Ctrl+L** (**Vaults → Lock**) locks the current vault, **Ctrl+Alt+L** (**Vaults → Lock All**) locks all of them. If changes couldn't be saved yet, Buttercup asks first: **Save and Lock** tries again, **Lock Anyway** discards them, **Cancel** keeps the vault open.

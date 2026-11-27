@@ -55,14 +55,11 @@
         "title": "Zacznij od początku"
     },
     "app-menu": {
-        "about": "O Buttercup",
         "add-new-vault": "Dodaj nowe",
         "close-window": "Zamknij okno",
-        "connection": "Połączenie",
         "debug": "Debugowanie",
         "devtool": "Narzędzie programistyczne",
         "edit": "Edytuj",
-        "enable-browser-access": "Włącz dostęp przeglądarki",
         "lock-all": "Zablokuj",
         "lock-current-vault": "Zablokuj aktualne archiwum",
         "open": "Otwórz",

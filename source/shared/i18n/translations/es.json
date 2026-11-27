@@ -55,16 +55,12 @@
         "title": "Primeros pasos"
     },
     "app-menu": {
-        "about": "Acerca de",
         "add-new-vault": "Añadir nuevo",
         "biometrics": "Usar desbloqueo biométrico",
         "close-window": "Cerrar ventana",
-        "connection": "Conexión",
-        "current": "Cofre actual",
         "debug": "Depurador",
         "devtool": "Devtool",
         "edit": "Editar",
-        "enable-browser-access": "Activar acceso por navegador",
         "export": "Exportar",
         "import": "Importar",
         "lock-all": "Bloquear todos",

@@ -55,16 +55,12 @@
         "title": "Primeres passes"
     },
     "app-menu": {
-        "about": "Quant a",
         "add-new-vault": "Afegir nou",
         "biometrics": "Fer servir desbloqueig biomètric",
         "close-window": "Tancar finestra",
-        "connection": "Connexió",
-        "current": "Cofre actual",
         "debug": "Depurador",
         "devtool": "Devtool",
         "edit": "Editar",
-        "enable-browser-access": "Activar accés per navegador",
         "export": "Exportar",
         "import": "Importar",
         "lock-all": "Bloquejar tots",

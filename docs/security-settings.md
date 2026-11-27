@@ -1,6 +1,6 @@
 # Security settings
 
-Open **Buttercup → Preferences**. The settings below are under **Security** unless another section is named. Each vault also has its own **Vault settings** (right-click its tab).
+Open **Buttercup → Preferences…** (Ctrl+,). The settings below are under **Security** unless another section is named. Each vault also has its own **Vault settings** (right-click its tab).
 
 ## Lock vaults after time
 

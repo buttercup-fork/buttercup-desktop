@@ -60,16 +60,12 @@
         "title": "Een frisse start"
     },
     "app-menu": {
-        "about": "Over",
         "add-new-vault": "Nieuwe aanmaken",
         "biometrics": "Gebruik biometrisch ontgrendelen",
         "close-window": "Sluit venster",
-        "connection": "Verbinding",
-        "current": "Huidige kluis",
         "debug": "Debug",
         "devtool": "Ontwikkeltool",
         "edit": "Bewerken",
-        "enable-browser-access": "Activeer browsertoegang",
         "export": "Exporteer",
         "import": "Importeer",
         "lock-all": "Vergrendel alle",
