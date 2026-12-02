@@ -75,6 +75,23 @@ const FIELD_TYPE_OPTIONS: Array<{
         icon: "time" }
 ];
 
+// Core 8.2.0's EntryPropertyValueType.SecretNote (B-734): a hidden multi-line
+// value, eg. an SSH key's private key. Written as its string so this builds on
+// core 8.1.0 too (B-846)
+const SECRET_NOTE_TYPE = "secret_note";
+
+function isSecretNote(field): boolean {
+    return field.valueType === SECRET_NOTE_TYPE;
+}
+
+function isHiddenValue(field): boolean {
+    return field.valueType === EntryPropertyValueType.Password || isSecretNote(field);
+}
+
+function isMultiLineValue(field): boolean {
+    return field.valueType === EntryPropertyValueType.Note || isSecretNote(field);
+}
+
 function iconName(mimeType) {
     if (/^image\//.test(mimeType)) {
         return "media";
@@ -556,7 +573,7 @@ function copiedFieldMessage(field): string {
     return label ? t("notification.copied-field", { field: label }) : t("notification.copied");
 }
 
-const NoteValue = ({ value }: { value: string }) => {
+const NoteValue = ({ value, monospace = false }: { value: string; monospace?: boolean }) => {
     const textRef = useRef<HTMLSpanElement>(null);
     const [expanded, setExpanded] = useState(false);
     const [overflowing, setOverflowing] = useState(false);
@@ -574,7 +591,12 @@ const NoteValue = ({ value }: { value: string }) => {
     }, [value, expanded]);
     return (
         <NoteContainer>
-            <NoteText ref={textRef} $collapsed={!expanded} data-testid="note-value">
+            <NoteText
+                ref={textRef}
+                as={monospace ? "code" : undefined}
+                $collapsed={!expanded}
+                data-testid="note-value"
+            >
                 {value}
             </NoteText>
             {(overflowing || expanded) && (
@@ -630,6 +652,15 @@ const FieldText = ({ entryFacade, field }) => {
                 <OTPDigits otpURI={field.value} otpRef={value => (otpRef.current = value)} />
             ) || (!field.value && (
                 <Text className={Classes.TEXT_MUTED}>{t("vault-ui.entry.not-set")}</Text>
+            )) || (isSecretNote(field) && (
+                // Hidden like a password; shown with its line breaks kept (B-846)
+                visible ? (
+                    <NoteValue value={field.value} monospace />
+                ) : (
+                    <code>
+                        <NoWrapText>●●●●●●●●</NoWrapText>
+                    </code>
+                )
             )) || (field.valueType === EntryPropertyValueType.Note && (
                 <NoteValue value={field.value} />
             )) || (field.formatting && field.formatting.options && (
@@ -655,7 +686,7 @@ const FieldText = ({ entryFacade, field }) => {
                 </Element>
             )}
             <FieldTextToolbar>
-                {field.valueType === EntryPropertyValueType.Password && (
+                {isHiddenValue(field) && (
                     <Button
                         text={
                             visible
@@ -842,7 +873,7 @@ const FieldRow = ({
             <FieldRowChildren>
                 {editing && (
                     <ControlGroup>
-                        {field.valueType === EntryPropertyValueType.Note && (
+                        {isMultiLineValue(field) && (
                             <TextArea
                                 className={cx(Classes.INPUT, Classes.FILL)}
                                 maxRows={NOTE_COLLAPSED_LINES}
