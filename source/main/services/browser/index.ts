@@ -17,30 +17,48 @@ export async function start(): Promise<void> {
     const apiClients = await getConfigValue("browserClients");
     logInfo(`Starting browser API (${Object.keys(apiClients).length} keys registered)`);
     const app = buildApplication();
-    await new Promise<void>((resolve, reject) => {
-        // Loopback only: the API must not be reachable from the network. The IPv4
-        // server is the main one; the IPv6 one is best-effort, as IPv6 may be
-        // switched off or its port taken.
-        const [server, ...otherServers] = LOOPBACK_ADDRESSES.map((address) =>
-            app.listen(BROWSER_API_HOST_PORT, address)
+    // Loopback only: the API must not be reachable from the network. Every loopback
+    // address must be ours: if another program holds one (e.g. [::1] while we have
+    // 127.0.0.1), a browser that resolves "localhost" to it would talk to that program
+    // (B-848). An address this computer doesn't have (IPv6 switched off) is skipped.
+    const servers = LOOPBACK_ADDRESSES.map((address) => app.listen(BROWSER_API_HOST_PORT, address));
+    const results = await Promise.all(
+        servers.map(
+            (server) =>
+                new Promise<NodeJS.ErrnoException | null>((resolve) => {
+                    server.once("error", (err: NodeJS.ErrnoException) => {
+                        server.removeAllListeners("listening");
+                        resolve(err);
+                    });
+                    server.once("listening", () => {
+                        server.removeAllListeners("error");
+                        // Keep later errors from becoming uncaught exceptions
+                        server.on("error", () => {});
+                        resolve(null);
+                    });
+                })
+        )
+    );
+    const missing = (err: NodeJS.ErrnoException | null) =>
+        !!err && ["EADDRNOTAVAIL", "EAFNOSUPPORT"].includes(err.code ?? "");
+    const failure = results.find((err, index) => err && !(index > 0 && missing(err)));
+    if (failure) {
+        // Without this, a bind failure (e.g. EADDRINUSE when another program already
+        // holds the port) would leave the other addresses listening
+        await Promise.all(
+            servers.map(
+                (server, index) =>
+                    new Promise<void>((resolve) =>
+                        results[index] ? resolve() : server.close(() => resolve())
+                    )
+            )
         );
-        otherServers.forEach((other) => other.on("error", () => {}));
-        server.once("error", (err: NodeJS.ErrnoException) => {
-            // Without this handler a bind failure (e.g. EADDRINUSE when another
-            // instance already holds the port) surfaces as an uncaught exception.
-            server.removeAllListeners("listening");
-            server.close();
-            otherServers.forEach((other) => other.close());
-            reject(err);
-        });
-        server.once("listening", () => {
-            server.removeAllListeners("error");
-            __app = app;
-            __server = server;
-            __otherServers = otherServers;
-            resolve();
-        });
-    });
+        throw failure;
+    }
+    const [server, ...otherServers] = servers.filter((_, index) => !results[index]);
+    __app = app;
+    __server = server;
+    __otherServers = otherServers;
 }
 
 export async function stop() {
