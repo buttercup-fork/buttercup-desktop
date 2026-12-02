@@ -1,9 +1,11 @@
 # Buttercup Desktop
-> Buttercup for Desktop - Windows and Linux
-
-**3.0.0 / 4.0.0 (2026-11-24) fix security problems in the original Buttercup apps.** What to do: [release notes](https://github.com/buttercup-fork/buttercup-desktop/releases/tag/v3.0.0).
 
 [![Buttercup - CodeKunde fork](resources/badge/buttercup-codekunde.svg)](https://github.com/buttercup-fork/buttercup-desktop) [![Latest release](https://img.shields.io/github/v/release/buttercup-fork/buttercup-desktop?label=latest)](https://github.com/buttercup-fork/buttercup-desktop/releases/latest)
+
+> [!IMPORTANT]
+> **3.0.0 / 4.0.0 (2026-11-24) fix security problems in the original Buttercup apps.** What to do: [release notes](https://github.com/buttercup-fork/buttercup-desktop/releases/tag/v3.0.0).
+
+---
 
 <img width="1406" alt="Buttercup Desktop screenshot" src="preview.png">
 
