@@ -5,7 +5,7 @@ import { useSingleState } from "react-obstate";
 import { Tabs } from "../vault/tabs/Tabs";
 import { Intent, Menu, MenuDivider, MenuItem } from "@blueprintjs/core";
 import { sortVaults } from "../../library/vault";
-import { getIconForProvider } from "../../library/icons";
+import { getIconForProvider, isMonochromeIcon } from "../../library/icons";
 import { VAULTS_STATE } from "../../state/vaults";
 import { showVaultSettingsForSource } from "../../state/vaultSettings";
 import { t } from "../../../shared/i18n/trans";
@@ -15,6 +15,8 @@ export interface Tab {
     content: string;
     icon: string;
     id: VaultSourceID;
+    /** The icon is a one-colour logo, drawn in the theme's colour */
+    monochrome: boolean;
 }
 
 interface TabMenuProps {
@@ -88,6 +90,7 @@ export function VaultTabs(props: VaultTabsProps) {
         content: vault.name,
         id: vault.id,
         icon: getIconForProvider(vault.type),
+        monochrome: isMonochromeIcon(vault.type),
         available: vault.state === VaultSourceStatus.Unlocked
     } satisfies Tab)), [vaults]);
     return (

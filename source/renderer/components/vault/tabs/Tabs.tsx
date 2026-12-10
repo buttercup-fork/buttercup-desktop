@@ -69,6 +69,7 @@ export function Tabs(props: {
                         id={tab.id}
                         key={`${tab.id}-${i}`}
                         menu={menu}
+                        monochrome={tab.monochrome}
                         onClose={() => onClose(tab.id)}
                         onDraggingChange={handleDraggingChange}
                         onSelect={() => onSelect(tab.id)}
