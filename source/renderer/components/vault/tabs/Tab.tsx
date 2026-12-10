@@ -96,6 +96,16 @@ const TabIcon = styled.img`
     pointer-events: none;
 `;
 
+// A one-colour logo (WebDAV's black DAV): its shape as a mask, filled with the theme colour (B-719)
+const TabIconMask = styled.div<{ $src: string }>`
+    width: ${TAB_ICON_SIZE}px;
+    height: ${TAB_ICON_SIZE}px;
+    flex: 0 0 auto;
+    pointer-events: none;
+    background-color: ${p => getThemeProp(p, "tab.monochromeIcon")};
+    mask: url("${p => p.$src}") center / contain no-repeat;
+`;
+
 const TabIconContainer = styled.div`
     flex: 0 0 auto;
     width: ${TAB_ICON_SIZE + TAB_ICON_OFFSET + TAB_INDICATOR_SIZE}px;
@@ -148,6 +158,7 @@ export function Tab(props: {
     icon: string;
     id: string;
     menu: (props: { id: string; }) => JSX.Element;
+    monochrome?: boolean;
     onClose: () => void;
     onDraggingChange: (tabID: string, isDragging: boolean) => void;
     onSelect: () => void;
@@ -161,6 +172,7 @@ export function Tab(props: {
         icon,
         id,
         menu,
+        monochrome = false,
         onClose,
         onDraggingChange,
         onSelect,
@@ -240,7 +252,11 @@ export function Tab(props: {
                     style={{ opacity: isDragging ? 0.5 : 1 }}
                 >
                     <TabIconContainer>
-                        <TabIcon src={icon} />
+                        {monochrome ? (
+                            <TabIconMask $src={icon} aria-hidden="true" />
+                        ) : (
+                            <TabIcon src={icon} />
+                        )}
                         <TabIconIndicator available={available} />
                     </TabIconContainer>
                     <TabContent>{content}</TabContent>

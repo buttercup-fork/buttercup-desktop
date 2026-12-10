@@ -21,3 +21,11 @@ export function getIconForProvider(provider: SourceType): string {
             return ICON_ERROR;
     }
 }
+
+/**
+ * Whether a provider's logo is one colour (black on transparent), to be drawn as a
+ * mask in the theme's colour rather than as an image (B-717, B-719)
+ */
+export function isMonochromeIcon(provider: SourceType): boolean {
+    return provider === SourceType.WebDAV;
+}

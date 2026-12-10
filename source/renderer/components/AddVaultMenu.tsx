@@ -15,7 +15,7 @@ import { showError, showSuccess } from "../services/notifications";
 import { authenticateGoogleDrive, getGoogleDriveAuthURL, waitForGoogleAuthCode } from "../services/authGoogle";
 import { createEmptyVault as createEmptyGoogleDriveVault } from "../services/googleDrive";
 import { showWarning } from "../services/notifications";
-import { getIconForProvider } from "../library/icons";
+import { getIconForProvider, isMonochromeIcon } from "../library/icons";
 import { getThemeProp } from "./vault/utils/theme";
 import { copyText } from "../actions/clipboard";
 import { t } from "../../shared/i18n/trans";
@@ -63,7 +63,7 @@ const VAULT_TYPES = [
         type: SourceType.WebDAV,
         icon: getIconForProvider(SourceType.WebDAV),
         // A black logo on transparent: drawn in the theme's colour (B-717)
-        monochrome: true
+        monochrome: isMonochromeIcon(SourceType.WebDAV)
     }
 ];
 

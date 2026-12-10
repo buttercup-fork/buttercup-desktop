@@ -53,6 +53,8 @@ interface AppTheme {
             close: string;
             closeBackgroundHover: string;
             dropBorder: string;
+            // Colour of a one-colour vault-type logo (WebDAV's DAV) on a tab
+            monochromeIcon: string;
         };
         addVault: {
             // Colour of the one-colour WebDAV (DAV) logo in the Add Vault menu
@@ -119,7 +121,9 @@ export const THEME_DARK: AppTheme = {
             border: Colors.GRAY1,
             close: Colors.GRAY3,
             closeBackgroundHover: Colors.DARK_GRAY5,
-            dropBorder: Colors.GRAY1
+            dropBorder: Colors.GRAY1,
+            // Ash grey, as in the Add Vault menu (addVault.webdavLogo)
+            monochromeIcon: Colors.GRAY4
         },
         addVault: {
             // Ash grey on the card's DARK_GRAY3
@@ -186,7 +190,9 @@ export const THEME_LIGHT: AppTheme = {
             border: Colors.GRAY4,
             close: Colors.GRAY1,
             closeBackgroundHover: Colors.LIGHT_GRAY1,
-            dropBorder: Colors.GRAY5
+            dropBorder: Colors.GRAY5,
+            // Dark charcoal, as in the Add Vault menu (addVault.webdavLogo)
+            monochromeIcon: Colors.DARK_GRAY5
         },
         addVault: {
             // Dark charcoal on the white card
