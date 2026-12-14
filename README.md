@@ -35,7 +35,7 @@ None of these leaks a password to a web page.
  * **Dropbox** sign-in still goes through the original Buttercup project's Dropbox app, and requests to cloud and WebDAV services still name the original project's website as their origin. Both move to this fork's own setup in a later release.
  * **Browser extension:** the in-page menu shows only entries for the site you're on and has no search; search and copy work from the extension's toolbar button. Passwords copied from the extension's popup are not cleared from the clipboard and can end up in clipboard history (copies from this app can be cleared automatically, see [Precautions](#precautions)).
  * An entry for a **shared hosting name** (for example `example-host.org`) is also offered on its users' subdomains (`someone.example-host.org`).
- * **Attachments:** two devices that each add a vault's first attachment before either has synced can leave one device's attachments unreadable. Until this is fixed, add the first attachment on one device and let it sync before adding attachments elsewhere.
+ * **Attachments:** 3.1.0 fixes the loss of attachments when two devices each add a vault's first attachment before syncing. Update every device that uses the vault: one with an older version that hasn't synced can still make attachments unreadable. Attachments lost earlier are not recovered.
  * **Linux:** locking vaults when the screen locks needs the system's `dbus-monitor` (package `dbus-bin`, installed on most desktops). Without it, vaults lock on sleep only, and a warning is logged.
 
 ### Why you need a password manager

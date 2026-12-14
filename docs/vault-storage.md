@@ -28,7 +28,7 @@ Choose **Google Drive**, then **Authenticate**. Your browser opens Google's sign
 
 With the non-open setting, a vault made elsewhere (another app, an upload in the browser, or the original Buttercup app) doesn't show up. Use **Upload Vault** to copy a `.bcup` file from your computer into the Drive folder you're in; it is selected straight away. It is a copy: point your other devices at the new file.
 
-> **Known limit (3.0.0):** this project's Google sign-in app is still in Google's *Testing* mode until Google approves it. Until then, only Google accounts added as test users can sign in, and they have to sign in again every 7 days. Local files, Dropbox and WebDAV are not affected. A vault added with the original Buttercup asks you to sign in once more.
+Any Google account can sign in. A vault added with the original Buttercup asks you to sign in once more.
 
 If Google refuses to renew a sign-in, Buttercup asks you to sign in to Google again.
 
