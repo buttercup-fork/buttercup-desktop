@@ -35,6 +35,10 @@ These come with core 8.2.0 (B-842):
 - A vault holding an entry of a type this version doesn't know, made by a newer app, failed to open. The entry now opens with its values shown as fields, and keeps its type when saved.
 - Opening an old-format vault with very many values on one line could freeze the app for seconds to minutes.
 
+With importer 3.2.2:
+
+- Importing a KeePass XML file turned an empty password, or any other empty value KeePass protects in memory, into the text `[object Object]`. It's now imported as empty (B-871). Entries imported earlier keep that text: clear it, or import the file again.
+
 ## [3.0.1] - 2026-11-26
 
 ### Changed
