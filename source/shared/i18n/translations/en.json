@@ -649,7 +649,8 @@
                 "title": "Confirm move to Trash",
                 "trash-btn": "Move to Trash"
             },
-            "untitled": "(Untitled)"
+            "untitled": "(Untitled)",
+            "url-help": "If the site only works over http, type http:// in front of the address."
         },
         "entry-menu": {
             "move-several-to": "Move {{count}} entries to...",

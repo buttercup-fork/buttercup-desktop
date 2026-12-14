@@ -299,6 +299,16 @@ const FieldRowChildren = styled.div`
         flex: 1;
     }
 `;
+// Under the field's row, not inside it, so the label stays level with the input.
+// Starts where the input does: the label's width plus its margin
+const FieldHelp = styled.div`
+    margin: -0.75rem 0 1rem calc(100px + 1rem);
+    font-size: 12px;
+
+    @container (max-width: 320px) {
+        margin: -0.5rem 0 0.75rem;
+    }
+`;
 
 const FieldTextToolbar = styled(ButtonGroup)`
     flex-shrink: 0;
@@ -837,6 +847,8 @@ const FieldRow = ({
         ) : (
             field.title || field.property
         );
+    // An address without a scheme only matches https pages (core 8.2.0, C-114)
+    const urlHelpID = editing && field.property === "url" ? `url-help-${field.id}` : undefined;
     const renderMenu = (
         <Menu>
             {/*
@@ -866,6 +878,7 @@ const FieldRow = ({
         </Menu>
     );
     return (
+        <Fragment>
         <FieldRowContainer>
             {!(field.valueType === EntryPropertyValueType.Note && !field.removeable) && (
                 <FieldRowLabel>{label}</FieldRowLabel>
@@ -912,6 +925,7 @@ const FieldRow = ({
                                 minimal
                                 className={Classes.FILL}
                                 element={InputGroup}
+                                aria-describedby={urlHelpID}
                                 value={field.value}
                                 onChange={(formattedValue, raw) =>
                                     onFieldUpdate(field, raw)
@@ -981,6 +995,12 @@ const FieldRow = ({
                 )}
             </FieldRowChildren>
         </FieldRowContainer>
+        {urlHelpID && (
+            <FieldHelp id={urlHelpID} className={Classes.TEXT_MUTED}>
+                {t("vault-ui.entry.url-help")}
+            </FieldHelp>
+        )}
+        </Fragment>
     );
 };
 
