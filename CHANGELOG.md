@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Release history up to and including **2.28.1** predates this file and lives in the [git tags](https://github.com/buttercup-fork/buttercup-desktop/tags) and the original project's GitHub Releases.
 
-## [Unreleased]
+## [3.1.0] - 2026-12-17
 
 ### Security
 
@@ -24,6 +24,8 @@ Release history up to and including **2.28.1** predates this file and lives in t
 - An SSH key's private key is shown hidden, with **Reveal** and **Hide**, like a password; revealed, it keeps its line breaks, and the copy button takes the whole key. Editing it uses the note box (B-846).
 
 - The menu bar is now **Buttercup, Edit, Vaults, View, Help** (was Buttercup, Vaults, Current Vault, Connection, Edit, View). Vaults holds everything about vaults: Add Vault…, Unlock, then the open vault's name over Lock (Ctrl+L), biometric unlock, Import and Export…, and Lock All (Ctrl+Alt+L) at the end. Search moved to Edit as Find… (Ctrl+F). Preferences… opens with Ctrl+, (Cmd+, on macOS). The new Help menu has the website, release notes, report a problem, report a security issue and About Buttercup (moved from the Buttercup menu). The Connection menu is gone: browser access is switched on and off in Preferences, as before (B-836)
+
+- The WebDAV logo on a vault's tab follows the theme. It was black in the dark theme too, and hard to see (B-719).
 
 ### Fixed
 
@@ -278,6 +280,7 @@ First release of the CodeKunde fork. A modernization pass over the archived upst
 - CI actions bumped to Node 24 runtime (`actions/checkout@v5`, `actions/setup-node@v5`, `actions/{upload,download}-artifact@v7`); CI Node is 22. `engines` bumped to `node >=20`, `npm >=9`.
 - This `CHANGELOG.md`.
 
+[3.1.0]: https://github.com/buttercup-fork/buttercup-desktop/compare/v3.0.1...v3.1.0
 [3.0.1]: https://github.com/buttercup-fork/buttercup-desktop/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/buttercup-fork/buttercup-desktop/releases/tag/v3.0.0
 [2.31.0]: https://github.com/buttercup-fork/buttercup-desktop/compare/v2.30.1...v2.31.0
