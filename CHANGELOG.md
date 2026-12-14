@@ -12,11 +12,28 @@ Release history up to and including **2.28.1** predates this file and lives in t
 
 - Browser access started even when another program already held its port on one of this computer's loopback addresses (for example the IPv6 one), and then said it was on. The browser extension could reach that program instead of Buttercup. Browser access now starts only if it gets its port on every loopback address, closes what it opened otherwise, and the setting shows that the port is in use. A computer without one of the addresses (IPv6 switched off) still works on the other (B-848).
 
+- Updated the core library to 8.2.0 (was 8.1.0). Its [changelog](https://github.com/buttercup-fork/buttercup-core/blob/master/CHANGELOG.md) has the details. For this app:
+  - An entry address saved without `http://` or `https://` (`example.com`) now counts as https, so the browser extension is no longer offered that login on the site's unencrypted http page. Addresses on this computer, such as `localhost`, work as before.
+  - A vault's master password and sign-in details are removed from the app's memory once they are no longer used, for example after the vault is locked. Before, they stayed until the app was closed.
+  - Vault files are saved through a new temporary file with a random name. The old name could be predicted, so another account with write access to the vault's folder could have redirected a save.
+
 ### Changed
+
+- The **URL** field says, while you edit it, to type `http://` in front of the address if the site only works over http (B-842).
 
 - An SSH key's private key is shown hidden, with **Reveal** and **Hide**, like a password; revealed, it keeps its line breaks, and the copy button takes the whole key. Editing it uses the note box (B-846).
 
 - The menu bar is now **Buttercup, Edit, Vaults, View, Help** (was Buttercup, Vaults, Current Vault, Connection, Edit, View). Vaults holds everything about vaults: Add Vault…, Unlock, then the open vault's name over Lock (Ctrl+L), biometric unlock, Import and Export…, and Lock All (Ctrl+Alt+L) at the end. Search moved to Edit as Find… (Ctrl+F). Preferences… opens with Ctrl+, (Cmd+, on macOS). The new Help menu has the website, release notes, report a problem, report a security issue and About Buttercup (moved from the Buttercup menu). The Connection menu is gone: browser access is switched on and off in Preferences, as before (B-836)
+
+### Fixed
+
+These come with core 8.2.0 (B-842):
+
+- Changing a vault's master password could leave a vault that neither the old nor the new password unlocked in the app, if the save failed or the app closed during the change. The vault file itself still opened with one of them.
+- Attachments could be lost when two devices each added a vault's first attachment before syncing.
+- Vaults in the old format (Format A) could lose changes, or get an older password back, when three or more devices synced in different orders.
+- A vault holding an entry of a type this version doesn't know, made by a newer app, failed to open. The entry now opens with its values shown as fields, and keeps its type when saved.
+- Opening an old-format vault with very many values on one line could freeze the app for seconds to minutes.
 
 ## [3.0.1] - 2026-11-26
 

@@ -27,7 +27,7 @@ Vaults you already have keep their password and open as before.
 
 ## Groups and entries
 
-The left column holds **Groups**. Right-click a group to add a group inside it (**Add New Group**), rename it, move it, or move it to the Trash. The middle column lists the entries of the selected group, with a **Filter...** box. **New Entry** adds one, and you pick its type: **Login**, **Credit/Bank Card**, **Note** or **SSH Key**. A Login's optional **URL** field holds the site's address; with it, the browser extension offers the login on that site.
+The left column holds **Groups**. Right-click a group to add a group inside it (**Add New Group**), rename it, move it, or move it to the Trash. The middle column lists the entries of the selected group, with a **Filter...** box. **New Entry** adds one, and you pick its type: **Login**, **Credit/Bank Card**, **Note** or **SSH Key**. A Login's optional **URL** field holds the site's address; with it, the browser extension offers the login on that site. An address without `http://` or `https://` in front counts as https, so for a site that only works over http, type `http://` yourself (addresses on this computer, such as `localhost`, work either way).
 
 - **Edit** an entry, change fields, **Save**. **Add Custom Field** adds your own fields; a field's type can be **Text**, **Note**, **Password** or **OTP**.
 - **OTP** fields show the current one-time code. Next to an OTP field, the scan button reads a QR code from an image on the clipboard (take a screenshot of the QR code first) or from a file.
