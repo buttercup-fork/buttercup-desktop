@@ -1,6 +1,6 @@
 # Buttercup Desktop user guide
 
-This guide covers Buttercup Desktop 3.0.0 on **Windows** and **Linux**. macOS builds are not part of 3.0.0; they will follow in a later release.
+This guide covers Buttercup Desktop 3.1.0 on **Windows** and **Linux**. macOS builds are not part of 3.1.0; they will follow in a later release.
 
 Buttercup keeps your passwords and other secrets in an encrypted vault file (`.bcup`). Only your master password opens it. The vault can live on your computer, in Dropbox, in Google Drive or on a WebDAV server, and the browser extension can fill logins from it while the desktop app runs.
 
