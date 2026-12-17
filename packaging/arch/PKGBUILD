@@ -6,7 +6,7 @@
 
 pkgname=buttercup-desktop-bin
 _appdir=Buttercup
-pkgver=3.0.1
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Free and open source password manager (maintained fork of Buttercup Desktop)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=('buttercup-desktop')
 conflicts=('buttercup-desktop')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Buttercup-linux-amd64.deb")
-sha256sums=('5ae9f3c2f38c36af812c1e70bed4d0b5744f000b57f441ab83766d370c9d87df')
+sha256sums=('352d1735d11d4db4972798e739bdfdd50448ab331743b040d5841b7b5bfa2005')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}"
