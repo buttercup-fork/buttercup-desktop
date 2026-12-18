@@ -50,6 +50,16 @@ It adds a menu entry. It does **not** update itself: to update, download the new
 
 **AppImage:** start it directly. It registers its own menu entry when run.
 
+**Arch Linux (and Manjaro, EndeavourOS, CachyOS):** build a package from the release `.deb` with the [`PKGBUILD`](../packaging/arch/PKGBUILD) in this repository. It checks the `.deb` against its SHA-256 hash before installing.
+
+```bash
+mkdir buttercup-arch && cd buttercup-arch
+curl -LO https://raw.githubusercontent.com/buttercup-fork/buttercup-desktop/master/packaging/arch/PKGBUILD
+makepkg -si
+```
+
+To update, fetch the new `PKGBUILD` and run `makepkg -si` again. Remove it with `sudo pacman -R buttercup-desktop-bin`.
+
 **Ubuntu 24.04 and later:** these versions block something Chromium's sandbox needs. The `.deb` installs a small AppArmor profile that allows it, so Buttercup runs inside the sandbox. The AppImage can't, so on those systems it starts without the sandbox (and notes that in its log). Use the `.deb` there.
 
 **Lock on screen lock** needs the `dbus-monitor` program, from the `dbus-bin` package on Debian and Ubuntu (most desktops have it already). See [Security settings](security-settings.md#lock-vaults-when-the-computer-locks).

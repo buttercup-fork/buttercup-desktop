@@ -1,0 +1,45 @@
+# Contributor: SLOPTIMUS-PRIME
+#
+# Arch Linux package built from the release .deb.
+# Install:  makepkg -si   (in the folder holding this file)
+# New release: bump pkgver, set pkgrel=1, update the sha256 from SHA256SUMS.txt.
+
+pkgname=buttercup-desktop-bin
+_appdir=Buttercup
+pkgver=3.1.0
+pkgrel=1
+pkgdesc="Free and open source password manager (maintained fork of Buttercup Desktop)"
+arch=('x86_64')
+url="https://github.com/buttercup-fork/buttercup-desktop"
+license=('GPL-3.0-only')
+depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libnotify' 'libsecret' 'libxss' 'libxtst' 'nss'
+         'util-linux-libs' 'xdg-utils')
+optdepends=('libappindicator-gtk3: tray icon support'
+            'dbus: lock vaults when the screen locks (dbus-monitor)')
+provides=('buttercup-desktop')
+conflicts=('buttercup-desktop')
+options=('!strip' '!debug')
+source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Buttercup-linux-amd64.deb")
+sha256sums=('352d1735d11d4db4972798e739bdfdd50448ab331743b040d5841b7b5bfa2005')
+
+package() {
+  bsdtar -xf data.tar.xz -C "${pkgdir}"
+
+  install -d "${pkgdir}/usr/bin"
+  ln -s "/opt/${_appdir}/buttercup" "${pkgdir}/usr/bin/buttercup"
+
+  # Menu entry: start from PATH and drop the repeated MIME types
+  sed -i \
+    -e 's|^Exec=.*|Exec=buttercup %u|' \
+    -e 's|^MimeType=.*|MimeType=x-scheme-handler/codekunde-buttercup;x-scheme-handler/buttercup;|' \
+    "${pkgdir}/usr/share/applications/buttercup.desktop"
+
+  # Debian and Ubuntu only
+  rm -rf "${pkgdir}/usr/share/doc"
+  rm -f "${pkgdir}/opt/${_appdir}/resources/apparmor-profile"
+
+  # Bundled third-party licenses
+  install -d "${pkgdir}/usr/share/licenses/${pkgname}"
+  ln -s "/opt/${_appdir}/LICENSE.electron.txt" "${pkgdir}/usr/share/licenses/${pkgname}/"
+  ln -s "/opt/${_appdir}/LICENSES.chromium.html" "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
